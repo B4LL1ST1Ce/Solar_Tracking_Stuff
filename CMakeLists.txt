@@ -37,7 +37,8 @@ pico_sdk_init()
 
 add_executable(Solar_Tracking_Stuff 
     Solar_Tracking_Stuff.c 
-    rtc_timer.c )
+    rtc_timer.c 
+    sun_position.c )
 
 pico_set_program_name(Solar_Tracking_Stuff "Solar_Tracking_Stuff")
 pico_set_program_version(Solar_Tracking_Stuff "0.1")

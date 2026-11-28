@@ -2,10 +2,14 @@
 #include "pico/stdlib.h"
 #include "hardware/i2c.h"
 #include "rtc_timer.h"
+#include "sun_position.h"
 
 #define I2C_CHANNEL i2c0
 #define SDA_PIN  4   // GP4 = physical pin 6
 #define SCL_PIN  5   // GP5 = physical pin 7
+
+#define latitude 52.0565
+#define longitude -2.7160
 
 void initilise_I2C() {
     i2c_init(I2C_CHANNEL, 100 * 1000);
@@ -38,10 +42,14 @@ int main(void) {
     printf("Connected\n");
     
     rtc_date_time UTC;
+    sun_pos sun_position;
 
     while (true) {
         rtc_get_current_time(&UTC, I2C_CHANNEL);
+        sun_position = get_sun_position(&UTC, latitude, longitude);
+        
         printf("%04d-%02d-%02d %02d:%02d:%02d\n", UTC.year, UTC.month, UTC.date, UTC.hours, UTC.minutes, UTC.seconds);
+        printf("%f  :  %f\n", sun_position.azimuth, sun_position.elevation);
 
         sleep_ms(2000);
     }

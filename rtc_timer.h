@@ -1,3 +1,6 @@
+#ifndef RTC_TIMER_H
+#define RTC_TIMER_H
+
 #include <stdint.h>
 #include <hardware/i2c.h>
 
@@ -15,3 +18,5 @@ void rtc_get_current_time(rtc_date_time *time, i2c_inst_t *I2C);
 
 // temp func needed to set RTC UTC time correctly
 bool rtc_set_time(const rtc_date_time *time, i2c_inst_t *I2C);
+
+#endif
