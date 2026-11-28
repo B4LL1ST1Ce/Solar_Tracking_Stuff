@@ -35,7 +35,9 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(Solar_Tracking_Stuff Solar_Tracking_Stuff.c )
+add_executable(Solar_Tracking_Stuff 
+    Solar_Tracking_Stuff.c 
+    rtc_timer.c )
 
 pico_set_program_name(Solar_Tracking_Stuff "Solar_Tracking_Stuff")
 pico_set_program_version(Solar_Tracking_Stuff "0.1")
