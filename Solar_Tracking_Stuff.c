@@ -3,6 +3,7 @@
 #include "hardware/i2c.h"
 #include "rtc_timer.h"
 #include "sun_position.h"
+#include "IMU.h"
 
 #define I2C_CHANNEL i2c0
 #define SDA_PIN  4   // GP4 = physical pin 6
@@ -23,6 +24,7 @@ int main(void) {
     stdio_init_all();
 
     initilise_I2C();
+    if (!imu_init(i2c0)) printf("IMU init failed\n");
 
     // #define SET_RTC   // comment this out after the first successful run
 
@@ -50,6 +52,10 @@ int main(void) {
         
         printf("%04d-%02d-%02d %02d:%02d:%02d\n", UTC.year, UTC.month, UTC.date, UTC.hours, UTC.minutes, UTC.seconds);
         printf("%f  :  %f\n", sun_position.azimuth, sun_position.elevation);
+
+        if (imu_update()) {
+            printf("Yaw %.1f  Roll %.1f  Panel elev %.1f\n",get_yaw_angle(), get_roll_angle(), get_panel_elevation());
+        }
 
         sleep_ms(2000);
     }
