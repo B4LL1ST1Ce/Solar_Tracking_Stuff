@@ -1,14 +1,17 @@
 #include <stdio.h>
 #include "pico/stdlib.h"
 #include "hardware/i2c.h"
+#include "hardware/pwm.h"
 #include "rtc_timer.h"
 #include "sun_position.h"
 #include "IMU.h"
+#include "servo.h"
 
 #define I2C_CHANNEL i2c0
-#define SDA_PIN  4   // GP4 = physical pin 6
-#define SCL_PIN  5   // GP5 = physical pin 7
-
+#define SDA_PIN 4
+#define SCL_PIN 5
+#define YAW_MOTOR_PIN 16
+#define ELEV_MOTOR_PIN 17
 #define latitude 52.0565
 #define longitude -2.7160
 
@@ -42,21 +45,45 @@ int main(void) {
         sleep_ms(100);
     }
     printf("Connected\n");
+    gpio_put(PICO_DEFAULT_LED_PIN, 1);
+
+    servo_init(YAW_MOTOR_PIN);
     
     rtc_date_time UTC;
     sun_pos sun_position;
 
-    while (true) {
-        rtc_get_current_time(&UTC, I2C_CHANNEL);
-        sun_position = get_sun_position(&UTC, latitude, longitude);
-        
-        printf("%04d-%02d-%02d %02d:%02d:%02d\n", UTC.year, UTC.month, UTC.date, UTC.hours, UTC.minutes, UTC.seconds);
-        printf("%f  :  %f\n", sun_position.azimuth, sun_position.elevation);
+    int pulse = 1500;
+    pwm_set_gpio_level(YAW_MOTOR_PIN, pulse);
 
-        if (imu_update()) {
-            printf("Yaw %.1f  Roll %.1f  Panel elev %.1f\n",get_yaw_angle(), get_roll_angle(), get_panel_elevation());
+    while (true) {
+        // rtc_get_current_time(&UTC, I2C_CHANNEL);
+        // sun_position = get_sun_position(&UTC, latitude, longitude);
+        
+        // printf("%04d-%02d-%02d %02d:%02d:%02d\n", UTC.year, UTC.month, UTC.date, UTC.hours, UTC.minutes, UTC.seconds);
+        // printf("%f  :  %f\n", sun_position.azimuth, sun_position.elevation);
+
+        // if (imu_update()) {
+        //     printf("Yaw %.1f  Roll %.1f  Panel elev %.1f\n",get_yaw_angle(), get_roll_angle(), get_panel_elevation());
+        // }
+
+        int c = getchar_timeout_us(0);
+        if (c == PICO_ERROR_TIMEOUT) { sleep_ms(10); continue; }
+
+        switch (c) {
+            case 'd': pulse += 10; break;
+            case 'a': pulse -= 10; break;
+            case 'w': pulse += 50; break;
+            case 's': pulse -= 50; break;
+            case 'c': pulse = 1500; break;
         }
 
-        sleep_ms(2000);
+        // clamp jic
+        if (pulse > 2600) pulse = 2600;
+        if (pulse < 400) pulse = 400;
+
+        pwm_set_gpio_level(YAW_MOTOR_PIN, pulse);
+        printf("pulse = %d us\n", pulse);
+
+        // sleep_ms(2000);
     }
 }
