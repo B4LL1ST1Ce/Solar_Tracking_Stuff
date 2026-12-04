@@ -1,11 +1,13 @@
 #include <stdio.h>
 #include "pico/stdlib.h"
+#include "pico/binary_info.h"
 #include "hardware/i2c.h"
 #include "hardware/pwm.h"
 #include "rtc_timer.h"
 #include "sun_position.h"
 #include "IMU.h"
 #include "servo.h"
+#include "INA219.h"
 
 #define I2C_CHANNEL i2c0
 #define SDA_PIN 4
@@ -14,6 +16,10 @@
 #define ELEV_MOTOR_PIN 17
 #define latitude 52.0565
 #define longitude -2.7160
+
+#define INA_TRACKER_IN 0x40
+#define INA_TRACKER_OUT 0x40
+#define INA_FIXED_IN 0x40
 
 void initilise_I2C() {
     i2c_init(I2C_CHANNEL, 100 * 1000);
@@ -28,6 +34,9 @@ int main(void) {
 
     initilise_I2C();
     if (!imu_init(i2c0)) printf("IMU init failed\n");
+
+    bi_decl(bi_2pins_with_func(PICO_DEFAULT_I2C_SDA_PIN, PICO_DEFAULT_I2C_SCL_PIN, GPIO_FUNC_I2C)); // needs to go in main
+    bi_decl(bi_program_description("INA219 I2C example for the Raspberry Pi Pico")); // needs to go in main
 
     // #define SET_RTC   // comment this out after the first successful run
 

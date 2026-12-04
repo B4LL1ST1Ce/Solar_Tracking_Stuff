@@ -3,7 +3,6 @@
 #include "hardware/clocks.h"
 #include"servo.h"
 
-#define SERVO_PIN 15
 #define MIN_PULSE_US 550 // at 490 it does complete 180 so added buffer
 #define MAX_PULSE_US 2450 // calibrated values
 
@@ -18,7 +17,7 @@ void servo_init(uint gpio) {
     // 150e6/1e6 = 150. Pico at 150MHz, so 150/150 gives 1MHz per PWM clock
     pwm_config_set_clkdiv(&config, (float)clock_get_hz(clk_sys) / 1000000.0f);
     
-    // wrapping clock to 20,000 = 1MHz/20k = 50Hz = 0.2ms, shit needed for servo control
+    // wrapping clock to 20,000 = 1MHz/20k = 50Hz = 0.2ms, needed for servo control
     pwm_config_set_wrap(&config, 20000 - 1);
     
     pwm_init(slice_num, &config, true);

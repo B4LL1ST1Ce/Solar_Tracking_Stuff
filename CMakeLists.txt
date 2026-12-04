@@ -40,7 +40,8 @@ add_executable(Solar_Tracking_Stuff
     rtc_timer.c 
     sun_position.c 
     IMU.c 
-    servo.c )
+    servo.c 
+    INA219.c )
 
 pico_set_program_name(Solar_Tracking_Stuff "Solar_Tracking_Stuff")
 pico_set_program_version(Solar_Tracking_Stuff "0.1")
