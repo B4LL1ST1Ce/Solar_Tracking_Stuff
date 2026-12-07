@@ -26,10 +26,10 @@ void servo_init(uint gpio) {
     pwm_set_gpio_level(gpio, 0);
 }
 
-void servo_set_angle(uint gpio, float angle, float min_angle, float max_angle) {
+void servo_set_angle(uint gpio, float angle) {
     // servos limited to 180, just realised i could use continuous servos and use PID for full rotation... Too bad!
-    if (angle < min_angle) angle = min_angle;
-    if (angle > max_angle) angle = max_angle;
+    if (angle < 0) angle = 0;
+    if (angle > 180) angle = 180;
     last_angle = angle;
 
     uint16_t pulse_length_us = (uint16_t)((angle / 180.0f) * (MAX_PULSE_US - MIN_PULSE_US)) + MIN_PULSE_US;
