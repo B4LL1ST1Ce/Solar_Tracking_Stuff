@@ -2,3 +2,5 @@ build
 !.vscode/*
 I2C_test.c
 old_code.c
+logger.c
+logger.h

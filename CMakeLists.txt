@@ -41,7 +41,8 @@ add_executable(Solar_Tracking_Stuff
     sun_position.c 
     IMU.c 
     servo.c 
-    INA219.c )
+    INA219.c
+    logger.c )
 
 pico_set_program_name(Solar_Tracking_Stuff "Solar_Tracking_Stuff")
 pico_set_program_version(Solar_Tracking_Stuff "0.1")
@@ -53,7 +54,9 @@ pico_enable_stdio_usb(Solar_Tracking_Stuff 1)
 # Add the standard library to the build
 target_link_libraries(Solar_Tracking_Stuff
         pico_stdlib 
-        hardware_pwm )
+        hardware_pwm 
+        hardware_flash  
+        pico_flash )
 
 # Add the standard include files to the build
 target_include_directories(Solar_Tracking_Stuff PRIVATE
